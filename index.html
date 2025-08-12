@@ -129,18 +129,19 @@
   </div>
 
   <script>
-    // Número en Base64: 5492617263841
-    const encoded = "NTQ5MjYxNzI2Mzg0MQ==";
-    const numero = atob(encoded);
-    const mensaje = encodeURIComponent("Hola, quiero más información");
-    const enlaceWhatsApp = `https://wa.me/${numero}?text=${mensaje}`;
+  // Número en Base64: 5492617263841
+  const encoded = "NTQ5MjYxNzI2Mzg0MQ==";
+  const numero = atob(encoded);
+  const mensaje = encodeURIComponent("Hola, quiero más información");
+  const enlaceWhatsApp = `https://wa.me/${numero}?text=${mensaje}`;
 
-    const btn = document.getElementById('whatsappBtn');
-    btn.href = enlaceWhatsApp;
-    btn.onclick = function () {
-      fbq('track', 'Subscribe');
-    };
-  </script>
+  const btn = document.getElementById('whatsappBtn');
+  btn.href = enlaceWhatsApp;
 
+  // Dispara Lead (y opcional Subscribe) al click
+  btn.addEventListener('click', function () {
+    fbq('track', 'Lead');
+  });
+</script>
 </body>
 </html>
