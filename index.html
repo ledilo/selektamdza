@@ -47,9 +47,15 @@
     }
 
     .logo {
-      max-width: 200px;
-      margin: 0 auto 30px;
-    }
+  width: min(200px, 45vw);
+  aspect-ratio: 1 / 1;      /* fuerza forma cuadrada */
+  border-radius: 50%;        /* lo hace circular */
+  object-fit: cover;         /* recorte centrado si no es cuadrado */
+  object-position: center;
+  display: block;
+  margin: 0 auto 30px;
+  border: 2px solid var(--gold); /* opcional: aro dorado */
+}
 
     h1 {
       color: var(--gold);
