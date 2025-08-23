@@ -1,146 +1,135 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SELEKTA</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto&display=swap" rel="stylesheet">
-
-  <!-- Facebook Pixel Code -->
-  <script>
-  !function(f,b,e,v,n,t,s){
-    if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)
-  }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
-
-  // Tus dos píxeles
-  fbq('init', '527295206981757');
-  fbq('track', 'PageView');
-</script>
-<noscript>
-  <img height="1" width="1" src="https://www.facebook.com/tr?id=527295206981757&ev=PageView&noscript=1"/>
-</noscript>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SELEKTA • Vappers</title>
+  <meta name="description" content="Tienda SELEKTA: vappers premium con envío en Gran Mendoza. Reserva por WhatsApp." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --gold: #d4af37;
-      --bg-dark: #0e0d09;
-      --whatsapp-green: #25D366;
+    :root{
+      --bg:#0e0d09;
+      --gold:#d4af37;
+      --muted:#9cabbe;
+      --wa:#25D366;
+      --ig:#E1306C;
     }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Roboto',sans-serif;background:var(--bg);color:#fff;text-align:center;padding:20px}
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    .logo{width:min(180px,40vw);aspect-ratio:1/1;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:2px solid var(--gold)}
+    .tagline{color:var(--muted);font-size:1rem;max-width:500px;margin:0 auto 16px;line-height:1.4}
 
-    body {
-      background-color: var(--bg-dark);
-      color: white;
-      font-family: 'Roboto', sans-serif;
-      text-align: center;
-      padding: 40px 20px;
-    }
+    .social-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ig);color:#fff;padding:10px 20px;border-radius:40px;font-weight:700;text-decoration:none;box-shadow:0 0 20px #e1306c88;transition:transform .2s;margin-bottom:24px;animation:pulse 1.5s infinite}
+    .social-btn:hover{transform:scale(1.05)}
+    .social-btn img{width:20px;height:20px}
 
-    .logo {
-  width: min(200px, 45vw);
-  aspect-ratio: 1 / 1;      /* fuerza forma cuadrada */
-  border-radius: 50%;        /* lo hace circular */
-  object-fit: cover;         /* recorte centrado si no es cuadrado */
-  object-position: center;
-  display: block;
-  margin: 0 auto 30px;
-  border: 2px solid var(--gold); /* opcional: aro dorado */
-}
+    h1{font-family:'Playfair Display',serif;color:var(--gold);font-size:2rem;margin-bottom:20px}
 
-    h1 {
-      color: var(--gold);
-      font-family: 'Playfair Display', serif;
-      font-size: 2em;
-      margin-bottom: 30px;
-    }
+    .grid{display:grid;grid-template-columns:1fr;gap:20px;max-width:800px;margin:0 auto 40px}
+    @media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
 
-    .cta-button {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background-color: var(--whatsapp-green);
-      color: #000;
-      font-size: 1.1em;
-      font-weight: bold;
-      padding: 15px 30px;
-      border: none;
-      border-radius: 50px;
-      text-decoration: none;
-      box-shadow: 0 0 20px #25d366aa;
-      transition: transform 0.2s ease;
-      animation: pulse 1.5s infinite;
-    }
+    .card{background:#141310;border:1px solid #222;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+    .card img{width:100%;height:220px;object-fit:cover}
+    .card .body{padding:14px}
+    .card h2{font-family:'Playfair Display',serif;font-size:1.2rem;margin:0 0 6px;color:var(--gold)}
+    .card p{color:var(--muted);font-size:.95rem;margin:0 0 10px}
+    .price{font-weight:700;font-size:1.05rem;margin-bottom:4px}
+    .envio{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#000;padding:10px 20px;border-radius:40px;font-weight:700;text-decoration:none;box-shadow:0 0 20px #25d36688;transition:transform .2s}
+    .btn:hover{transform:scale(1.05)}
+    .btn img{width:20px;height:20px}
 
-    .cta-button:hover {
-      transform: scale(1.05);
-    }
-
-    .cta-button img {
-      width: 24px;
-      height: 24px;
-    }
-
-    .footer {
-      margin-top: 40px;
-      font-size: 0.9em;
-      color: #666;
-    }
+    footer{margin-top:40px;font-size:.85rem;color:#777}
 
     @keyframes pulse {
-      0% { transform: scale(1); box-shadow: 0 0 10px #25d366aa; }
-      50% { transform: scale(1.05); box-shadow: 0 0 25px #25d366; }
-      100% { transform: scale(1); box-shadow: 0 0 10px #25d366aa; }
-    }
-
-    @media (max-width: 600px) {
-      h1 {
-        font-size: 1.6em;
-      }
-      .cta-button {
-        font-size: 1em;
-        padding: 12px 25px;
-      }
+      0% { transform: scale(1); box-shadow:0 0 10px #e1306c88; }
+      50% { transform: scale(1.05); box-shadow:0 0 25px #E1306C; }
+      100% { transform: scale(1); box-shadow:0 0 10px #e1306c88; }
     }
   </style>
 </head>
 <body>
+  <img src="selekta-logo.png" alt="Logo SELEKTA" class="logo" />
+  <p class="tagline">Vappers premium en Gran Mendoza • Calidad garantizada y entrega inmediata. Descubrí nuestros modelos exclusivos y reservá el tuyo hoy.</p>
 
-  <img src="logo.png" alt="Logo SELEKTA" class="logo" />
-
-  <h1>Obtené más información</h1>
-
-  <a id="whatsappBtn" class="cta-button" href="#">
-    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp Icon" />
-    WhatsApp
+  <a href="https://www.instagram.com/selekta.mza/" target="_blank" rel="noopener" class="social-btn">
+    <img src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" alt="Instagram"/> Seguinos en Instagram
   </a>
 
-  <div class="footer">
-    © 2025 SELEKTA • Todos los derechos reservados
-  </div>
+  <h1>Nuestros Vappers</h1>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    © <span id="year"></span> SELEKTA • Atención de 10:00 a 02:00
+  </footer>
 
   <script>
-  // Número en Base64: 5492617263841
-  const encoded = "NTQ5MjYxNzI2Mzg0MQ==";
-  const numero = atob(encoded);
-  const mensaje = encodeURIComponent("Hola, quiero más información");
-  const enlaceWhatsApp = `https://wa.me/${numero}?text=${mensaje}`;
+    // Enlaces de WhatsApp (rotación)
+    const WA_LINKS = [
+      'https://wa.link/c60xod',
+      'https://wa.link/0kcf2e'
+    ];
 
-  const btn = document.getElementById('whatsappBtn');
-  btn.href = enlaceWhatsApp;
+    // Solo 2 productos
+    const PRODUCTS = [
+      {
+        name: 'Phenom 6G',
+        img: 'phenom-6g.jpg',
+        desc: 'Batería duradera y calada suave. Ideal para uso diario.',
+        price: 60000
+      },
+      {
+        name: 'Torch 6G',
+        img: 'torch-6g.jpg',
+        desc: 'Golpe parejo y sabor definido. Edición 6G.',
+        price: 65000
+      }
+    ];
 
-  // Dispara Lead (y opcional Subscribe) al click
-  btn.addEventListener('click', function () {
-    fbq('track', 'Lead');
-  });
-</script>
+    const LOCALE = 'es-AR';
+    const CURRENCY = 'ARS';
+
+    function nextWaLink(){
+      try{
+        const k='selektawa_idx';
+        const i=parseInt(localStorage.getItem(k)||'0',10);
+        const nxt=(i+1)%WA_LINKS.length;
+        localStorage.setItem(k,String(nxt));
+        return WA_LINKS[i]||WA_LINKS[0];
+      }catch(e){return WA_LINKS[0];}
+    }
+
+    function formatPrice(num){
+      return new Intl.NumberFormat(LOCALE,{style:'currency',currency:CURRENCY,maximumFractionDigits:0}).format(num);
+    }
+
+    function render(){
+      const $grid=document.getElementById('grid');
+      $grid.innerHTML='';
+      PRODUCTS.forEach(p=>{
+        const link=nextWaLink();
+        const html=`
+          <article class="card">
+            <img src="${p.img}" alt="${p.name}" />
+            <div class="body">
+              <h2>${p.name}</h2>
+              <p>${p.desc}</p>
+              <div class="price">${formatPrice(p.price)} ARS</div>
+              <div class="envio">Envío incluido 🚚</div>
+              <a class="btn" href="${link}" target="_blank" rel="noopener">
+                <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"/> Reservar
+              </a>
+            </div>
+          </article>`;
+        $grid.insertAdjacentHTML('beforeend',html);
+      });
+    }
+
+    document.getElementById('year').textContent=new Date().getFullYear();
+    render();
+  </script>
 </body>
 </html>
