@@ -67,40 +67,26 @@
   </footer>
 
   <script>
-    // Enlaces de WhatsApp (rotación)
-    const WA_LINKS = [
-      'https://wa.link/c60xod',
-      'https://wa.link/0kcf2e'
-    ];
-
-    // Solo 2 productos
+    // Solo 2 productos, cada uno con su link de WhatsApp personalizado
     const PRODUCTS = [
       {
         name: 'Phenom 6G',
         img: 'phenom-6g.jpg',
         desc: 'Batería duradera y calada suave. Ideal para uso diario.',
-        price: 60000
+        price: 60000,
+        wa: 'https://wa.link/c60xod'
       },
       {
         name: 'Torch 6G',
         img: 'torch-6g.jpg',
         desc: 'Golpe parejo y sabor definido. Edición 6G.',
-        price: 65000
+        price: 65000,
+        wa: 'https://wa.link/0kcf2e'
       }
     ];
 
     const LOCALE = 'es-AR';
     const CURRENCY = 'ARS';
-
-    function nextWaLink(){
-      try{
-        const k='selektawa_idx';
-        const i=parseInt(localStorage.getItem(k)||'0',10);
-        const nxt=(i+1)%WA_LINKS.length;
-        localStorage.setItem(k,String(nxt));
-        return WA_LINKS[i]||WA_LINKS[0];
-      }catch(e){return WA_LINKS[0];}
-    }
 
     function formatPrice(num){
       return new Intl.NumberFormat(LOCALE,{style:'currency',currency:CURRENCY,maximumFractionDigits:0}).format(num);
@@ -110,7 +96,6 @@
       const $grid=document.getElementById('grid');
       $grid.innerHTML='';
       PRODUCTS.forEach(p=>{
-        const link=nextWaLink();
         const html=`
           <article class="card">
             <img src="${p.img}" alt="${p.name}" />
@@ -119,7 +104,7 @@
               <p>${p.desc}</p>
               <div class="price">${formatPrice(p.price)} ARS</div>
               <div class="envio">Envío incluido 🚚</div>
-              <a class="btn" href="${link}" target="_blank" rel="noopener">
+              <a class="btn" href="${p.wa}" target="_blank" rel="noopener">
                 <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp"/> Reservar
               </a>
             </div>
