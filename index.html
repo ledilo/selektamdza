@@ -49,6 +49,25 @@
       100% { transform: scale(1); box-shadow:0 0 10px #ffcc0088; }
     }
   </style>
+
+  <!-- Facebook Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){
+      if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)
+    }(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');
+
+    fbq('init', '527295206981757'); // <-- tu ID de pixel
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+         src="https://www.facebook.com/tr?id=527295206981757&ev=PageView&noscript=1"/>
+  </noscript>
 </head>
 <body>
   <img src="selekta-logo.png" alt="Logo SELEKTA" class="logo" />
@@ -111,6 +130,20 @@
           </article>`;
         $grid.insertAdjacentHTML('beforeend',html);
       });
+
+      // ===== Purchase sin valor al click (con antidéduplica) =====
+      const tracked = new WeakSet();
+      document.querySelectorAll('.btn').forEach(btn=>{
+        btn.addEventListener('click', ()=>{
+          if (tracked.has(btn)) return;
+          tracked.add(btn);
+          const eventID = 'evt_' + Date.now() + '_' + Math.random().toString(36).slice(2,8);
+          try{
+            fbq('track', 'Purchase', { value: 0, currency: 'USD' }, { eventID });
+          }catch(e){}
+        }, { once: true });
+      });
+      // ===========================================================
     }
 
     document.getElementById('year').textContent=new Date().getFullYear();
