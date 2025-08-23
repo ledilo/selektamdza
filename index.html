@@ -13,7 +13,7 @@
       --gold:#d4af37;
       --muted:#9cabbe;
       --wa:#25D366;
-      --ig:#E1306C;
+      --ig:#ffcc00; /* cambiado para mejor contraste */
     }
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:'Roboto',sans-serif;background:var(--bg);color:#fff;text-align:center;padding:20px}
@@ -21,7 +21,7 @@
     .logo{width:min(180px,40vw);aspect-ratio:1/1;border-radius:50%;object-fit:cover;margin:0 auto 12px;border:2px solid var(--gold)}
     .tagline{color:var(--muted);font-size:1rem;max-width:500px;margin:0 auto 16px;line-height:1.4}
 
-    .social-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ig);color:#fff;padding:10px 20px;border-radius:40px;font-weight:700;text-decoration:none;box-shadow:0 0 20px #e1306c88;transition:transform .2s;margin-bottom:24px;animation:pulse 1.5s infinite}
+    .social-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ig);color:#000;padding:10px 20px;border-radius:40px;font-weight:700;text-decoration:none;box-shadow:0 0 20px #ffcc0088;transition:transform .2s;margin-bottom:24px;animation:pulse 1.5s infinite}
     .social-btn:hover{transform:scale(1.05)}
     .social-btn img{width:20px;height:20px}
 
@@ -44,9 +44,9 @@
     footer{margin-top:40px;font-size:.85rem;color:#777}
 
     @keyframes pulse {
-      0% { transform: scale(1); box-shadow:0 0 10px #e1306c88; }
-      50% { transform: scale(1.05); box-shadow:0 0 25px #E1306C; }
-      100% { transform: scale(1); box-shadow:0 0 10px #e1306c88; }
+      0% { transform: scale(1); box-shadow:0 0 10px #ffcc0088; }
+      50% { transform: scale(1.05); box-shadow:0 0 25px #ffcc00; }
+      100% { transform: scale(1); box-shadow:0 0 10px #ffcc0088; }
     }
   </style>
 </head>
